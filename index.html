@@ -1091,6 +1091,7 @@
     </div>
 
     <div class="controls-group">
+      <!--
       <div class="timer-box presenter-tools" id="timerBox" title="Cronómetro para defensa de 20 minutos">
         <span>⏱</span>
         <span class="timer-time" id="timerDisplay">00:00</span>
@@ -1098,15 +1099,18 @@
         <button class="btn-tool" id="btnTimerToggle" style="padding:2px 8px; font-size:0.74rem;">Iniciar</button>
         <button class="btn-tool" id="btnTimerReset" style="padding:2px 7px; font-size:0.74rem;" title="Reiniciar reloj">↺</button>
       </div>
-            <button class="btn-tool presenter-tools" id="btnNotes" title="Mostrar/Ocultar guion de defensa y preguntas de tribunal (Tecla N)">
+      <button class="btn-tool presenter-tools" id="btnNotes" title="Mostrar/Ocultar guion de defensa y preguntas de tribunal (Tecla N)">
         📝 Guion (N)
       </button>
+      -->
       <button class="btn-tool presenter-tools" id="btnGrid" title="Ver todas las diapositivas (Tecla G)">
         ☷ Índice (G)
       </button>
+      <!--
       <button class="btn-tool" id="btnClean" title="Ocultar ayudas al proyectar al Tribunal (Tecla P)">
         👁 Modo Tribunal (P)
       </button>
+      -->
 
       <button class="btn-tool" id="btnFullscreen" title="Pantalla completa (Tecla F)">
         ⛶ Pantalla Completa
@@ -1866,6 +1870,8 @@
             <div class="slide-kicker">Objetivo Específico 2 · Verificación Integral del Sistema</div>
             <h2 class="slide-title">Demostración Funcional del Prototipo en Operación</h2>
           </div>
+          <span class="slide-tag">Video de Funcionamiento</span>
+          <!--
           <div style="display:flex; gap:8px; align-items:center;">
             <label class="btn-tool" style="cursor:pointer;" title="Respaldo sin internet: selecciona el archivo .mp4 desde tu PC">
               📂 Cargar MP4 local
@@ -1875,6 +1881,7 @@
               ↗ Abrir en Google Drive
             </a>
           </div>
+          -->
         </div>
 
         <div class="slide-body">
@@ -1892,7 +1899,7 @@
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; color:var(--text-muted); flex-shrink:0;">
                 <span>🎬 Integración en tiempo real: Visión YOLOv8n → Supabase → FastAPI → Bot en Telegram</span>
-                <button class="btn-tool" id="btnRestoreDrive" style="display:none; padding:3px 9px; font-size:0.76rem;">Volver a reproductor Drive</button>
+                <!-- <button class="btn-tool" id="btnRestoreDrive" style="display:none; padding:3px 9px; font-size:0.76rem;">Volver a reproductor Drive</button> -->
               </div>
             </div>
 
@@ -2437,10 +2444,10 @@
         const qa = activeSlide.dataset.qa || '';
 
         sectionIndicator.textContent = sec;
-        slideTargetTime.textContent = `Meta: ${target}`;
-        notesTimeBadge.textContent = `Meta acumulada: ${target}`;
-        notesScriptText.textContent = script;
-        notesQaText.textContent = qa;
+        if (slideTargetTime) slideTargetTime.textContent = `Meta: ${target}`;
+        if (notesTimeBadge) notesTimeBadge.textContent = `Meta acumulada: ${target}`;
+        if (notesScriptText) notesScriptText.textContent = script;
+        if (notesQaText) notesQaText.textContent = qa;
 
         slideCounter.textContent = `Diapositiva ${currentIndex + 1} de ${totalSlides}`;
         progressFill.style.width = `${((currentIndex + 1) / totalSlides) * 100}%`;
@@ -2467,21 +2474,23 @@
 
       function toggleNotes() {
         document.body.classList.toggle('notes-open');
-        btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
+        if (btnNotes) btnNotes.classList.toggle('active', document.body.classList.contains('notes-open'));
       }
-      btnNotes.addEventListener('click', toggleNotes);
+      if (btnNotes) btnNotes.addEventListener('click', toggleNotes);
 
       function toggleCleanMode() {
         document.body.classList.toggle('clean-mode');
         const isClean = document.body.classList.contains('clean-mode');
         if (isClean) {
           document.body.classList.remove('notes-open');
-          btnNotes.classList.remove('active');
+          if (btnNotes) btnNotes.classList.remove('active');
         }
-        btnClean.classList.toggle('active', isClean);
-        btnClean.textContent = isClean ? '👁 Mostrar Ayudas (P)' : '👁 Modo Tribunal (P)';
+        if (btnClean) {
+          btnClean.classList.toggle('active', isClean);
+          btnClean.textContent = isClean ? '👁 Mostrar Ayudas (P)' : '👁 Modo Tribunal (P)';
+        }
       }
-      btnClean.addEventListener('click', toggleCleanMode);
+      if (btnClean) btnClean.addEventListener('click', toggleCleanMode);
 
       btnGrid.addEventListener('click', () => gridModal.classList.toggle('open'));
       document.getElementById('btnCloseGrid').addEventListener('click', () => gridModal.classList.remove('open'));
@@ -2567,29 +2576,33 @@
         }
       }
 
-      btnTimerToggle.addEventListener('click', () => {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          btnTimerToggle.textContent = 'Reanudar';
-        } else {
-          timerInterval = setInterval(() => {
-            elapsedSeconds++;
-            updateTimerStyle();
-          }, 1000);
-          btnTimerToggle.textContent = 'Pausar';
-        }
-      });
+      if (btnTimerToggle) {
+        btnTimerToggle.addEventListener('click', () => {
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btnTimerToggle.textContent = 'Reanudar';
+          } else {
+            timerInterval = setInterval(() => {
+              elapsedSeconds++;
+              updateTimerStyle();
+            }, 1000);
+            btnTimerToggle.textContent = 'Pausar';
+          }
+        });
+      }
 
-      btnTimerReset.addEventListener('click', () => {
-        if (timerInterval) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-        }
-        elapsedSeconds = 0;
-        btnTimerToggle.textContent = 'Iniciar';
-        updateTimerStyle();
-      });
+      if (btnTimerReset) {
+        btnTimerReset.addEventListener('click', () => {
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+          }
+          elapsedSeconds = 0;
+          if (btnTimerToggle) btnTimerToggle.textContent = 'Iniciar';
+          updateTimerStyle();
+        });
+      }
 
       // Respaldo de video local MP4 sin internet
       const localVideoInput = document.getElementById('localVideoInput');
@@ -2597,22 +2610,26 @@
       const localVideoPlayer = document.getElementById('localVideoPlayer');
       const btnRestoreDrive = document.getElementById('btnRestoreDrive');
 
-      localVideoInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const url = URL.createObjectURL(file);
-        driveIframe.style.display = 'none';
-        localVideoPlayer.src = url;
-        localVideoPlayer.style.display = 'block';
-        btnRestoreDrive.style.display = 'inline-flex';
-      });
+      if (localVideoInput) {
+        localVideoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          driveIframe.style.display = 'none';
+          localVideoPlayer.src = url;
+          localVideoPlayer.style.display = 'block';
+          if (btnRestoreDrive) btnRestoreDrive.style.display = 'inline-flex';
+        });
+      }
 
-      btnRestoreDrive.addEventListener('click', () => {
-        localVideoPlayer.pause();
-        localVideoPlayer.style.display = 'none';
-        driveIframe.style.display = 'block';
-        btnRestoreDrive.style.display = 'none';
-      });
+      if (btnRestoreDrive) {
+        btnRestoreDrive.addEventListener('click', () => {
+          localVideoPlayer.pause();
+          localVideoPlayer.style.display = 'none';
+          driveIframe.style.display = 'block';
+          btnRestoreDrive.style.display = 'none';
+        });
+      }
 
       updateSlideUI();
     })();
