@@ -1376,7 +1376,7 @@
               <h3>Arquitectura e Integración</h3>
               <p><strong>Diseñar la arquitectura del sistema</strong>, definiendo módulos, flujo de datos e integración entre el componente de visión artificial y el asistente conversacional para la consulta de disponibilidad.</p>
               <div class="kpi-sub" style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border-light);">
-                <strong>Resultado:</strong> Modelado de procesos BPMN, matrices de decisión tecnológica y topología de microservicios en contenedores.
+                <strong>Resultado:</strong> Modelado de procesos BPMN, matrices de decisión tecnológica y topología de microservicios desacoplados.
               </div>
             </div>
 
@@ -1656,7 +1656,7 @@
 
     <!-- ==================== DIAPOSITIVA 9: ARQUITECTURA INTEGRAL ==================== -->
     <section class="slide" data-section="Arquitectura del Sistema" data-target="09:15"
-      data-script="Estas decisiones consolidaron la arquitectura integral en cinco bloques desacoplados orquestados mediante Docker Compose. El flujo se divide en dos circuitos totalmente independientes: por un lado, el motor local de visión artificial captura fotogramas cada 2 segundos en paralelo con multiprocessing, detecta vehículos con YOLOv8n, cruza polígonos con Shapely, aplica la ventana temporal de 7 lecturas y actualiza la base de datos PostgreSQL en Supabase. Por otro lado, cuando un conductor realiza una consulta desde Telegram, el bot consume de forma asíncrona la API en FastAPI sin tocar jamás el procesamiento de video, garantizando respuestas inmediatas y tolerancia total a fallos."
+      data-script="Estas decisiones consolidaron la arquitectura integral en cinco bloques desacoplados con ejecución independiente. El flujo se divide en dos circuitos totalmente separados: por un lado, el motor local de visión artificial captura fotogramas cada 2 segundos en paralelo con multiprocessing, detecta vehículos con YOLOv8n, cruza polígonos con Shapely, aplica la ventana temporal de 7 lecturas y actualiza la base de datos PostgreSQL en Supabase. Por otro lado, cuando un conductor realiza una consulta desde Telegram, el bot consume de forma asíncrona la API en FastAPI sin tocar jamás el procesamiento de video, garantizando respuestas inmediatas y estabilidad operativa."
       data-qa="¿Qué pasa si se apaga la computadora local o se corta una cámara? — Al estar desacoplados en microservicios independientes, ni FastAPI ni el Bot de Telegram se detienen: siguen atendiendo consultas con el último estado validado en Supabase e informan al usuario la hora exacta de la última actualización.">
       <div class="slide-inner">
         <div class="slide-header">
@@ -1664,7 +1664,7 @@
             <div class="slide-kicker">Objetivo Específico 1 · Diseño Modular</div>
             <h2 class="slide-title">Arquitectura Integral de Microservicios y Flujo de Datos</h2>
           </div>
-          <span class="slide-tag">Orquestación con Docker Compose</span>
+          <span class="slide-tag">Microservicios Desacoplados</span>
         </div>
 
         <div class="slide-body">
@@ -1734,7 +1734,7 @@
             <div class="card card-emerald">
               <span class="badge badge-emerald" style="width:fit-content;">Fase 4</span>
               <h3>Transición y Verificación</h3>
-              <p>Contenerización con Docker, pruebas integrales de los flujos de usuario, simulación de desconexión forzada de cámaras y puesta a punto para validación en Ambato.</p>
+              <p>Despliegue de los servicios en entorno virtual Python (<code>main_loop.py</code>, API FastAPI y Bot de Telegram), verificación integral de los casos de uso y calibración previa para las pruebas en Ambato.</p>
             </div>
           </div>
 
