@@ -2295,33 +2295,33 @@
 
         <div class="slide-body">
           <div class="grid-2 fill-space">
-            <div class="card card-crimson" style="justify-content:center;">
-              <h3>4.1 Conclusiones</h3>
-              <ul class="clean-list" style="font-size:clamp(0.86rem, 0.98vw, 1.05rem);">
-                <li><strong>Arquitectura desacoplada:</strong> Integró visión local, PostgreSQL (Supabase), FastAPI y Telegram con alta tolerancia a fallos; al enviar solo estados binarios, minimizó ancho de banda y costos en la nube.</li>
-                <li><strong>Prototipo funcional (RAD):</strong> Reutilizó cámaras existentes con <strong>YOLOv8n en CPU</strong> (sin GPU ni sensores en asfalto); polígonos, <strong>recorte basal</strong> y <strong>filtro temporal (7 muestras / 8 s)</strong> suprimieron parpadeos por peatones o maniobras.</li>
-                <li><strong>Desempeño en campo (12.265 obs.):</strong> Logró <strong>81,90% precisión</strong>, 76,78% F1, 75,83% exactitud y 72,36% sensibilidad (certero en &gt;4 de 5 consultas), destacando <strong>90,29% de precisión</strong> en distancias cortas (8–10 m).</li>
-                <li><strong>Aplicabilidad en Ambato:</strong> Viable y de bajo costo, condicionada a línea de vista directa, PC local estable, iluminación nocturna homogénea y demarcación visible de plazas.</li>
+            <div class="card card-crimson" style="justify-content:center; padding:clamp(12px, 1.5vh, 18px) clamp(14px, 1.4vw, 22px);">
+              <h3>Conclusiones</h3>
+              <ul class="clean-list" style="font-size:clamp(0.8rem, 0.9vw, 0.96rem); gap:clamp(5px, 0.8vh, 9px);">
+                <li><strong>Diseño arquitectónico:</strong> La estructuración modular basada en microservicios desacoplados articuló la visión por computador, PostgreSQL (Supabase), FastAPI y Telegram. Garantizó tolerancia a fallos ante reconexiones locales y, al transmitir únicamente estados binarios de ocupación en lugar de video pesado, minimizó el ancho de banda y los costos de infraestructura.</li>
+                <li><strong>Prototipo funcional (RAD):</strong> Integró cámaras preexistentes con <strong>YOLOv8n en CPU estándar</strong> (sin tarjetas gráficas ni sensores físicos en el pavimento). La delimitación poligonal, el <strong>recorte basal</strong> y el <strong>filtro temporal (7 muestras / 8 s)</strong> eliminaron el parpadeo por peatones o maniobras, asegurando un flujo confiable hacia Telegram con GPS nativo.</li>
+                <li><strong>Validación en escenarios reales (12.265 obs. / 42 plazas):</strong> Obtuvo <strong>75,83% exactitud</strong>, <strong>81,90% precisión</strong>, <strong>72,36% sensibilidad</strong> y <strong>76,78% puntaje F1</strong> (certero en &gt;4 de 5 consultas). Recintos cortos como <em>Gavilux Suites</em> (8–10 m) alcanzaron <strong>90,29% de precisión</strong>, mientras <em>Ortiparking</em> (15 m y muros altos) tuvo más falsos negativos por sombras y doble fila.</li>
+                <li><strong>Aplicabilidad en Ambato:</strong> Es factible y de bajo costo, condicionada a línea de visión directa sin puntos ciegos, equipo de cómputo local estable, iluminación nocturna homogénea y demarcación visible de plazas.</li>
               </ul>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
-              <div class="card card-emerald" style="flex:1; justify-content:center;">
-                <h3>4.2 Recomendaciones</h3>
-                <ul class="clean-list" style="font-size:clamp(0.85rem, 0.96vw, 1.03rem);">
-                  <li><strong>Ubicación de cámaras:</strong> Montar a <strong>4,5–5,0 m</strong> con inclinación <strong>&gt; 45°</strong> para mitigar compresión de perspectiva y oclusiones en doble fila.</li>
-                  <li><strong>Transfer Learning local:</strong> Entrenar con vehículos y clima andino (lluvia, soleado) para elevar la sensibilidad en plazas periféricas.</li>
-                  <li><strong>Edge Computing dedicado:</strong> Procesar en microcomputadores locales con aceleración neuronal transmitiendo solo cambios de estado.</li>
-                  <li><strong>Asistente ampliado:</strong> Incorporar reservas temporales, alertas de saturación, ruteo GPS en vivo y canal en <strong>WhatsApp</strong>.</li>
-                  <li><strong>Replicabilidad Smart City:</strong> Escalar a centros comerciales, campus, terminales y estacionamientos municipales (<strong>SIMERT</strong>).</li>
+            <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
+              <div class="card card-emerald" style="flex:1; justify-content:center; padding:clamp(12px, 1.5vh, 18px) clamp(14px, 1.4vw, 22px);">
+                <h3>Recomendaciones</h3>
+                <ul class="clean-list" style="font-size:clamp(0.8rem, 0.9vw, 0.96rem); gap:clamp(5px, 0.8vh, 9px);">
+                  <li><strong>Ubicación de cámaras:</strong> Instalar dispositivos a <strong>4,5–5,0 m de altura</strong> con inclinación <strong>&gt; 45°</strong> hacia el suelo, especialmente en estacionamientos profundos, para atenuar la compresión de perspectiva y oclusiones en doble fila.</li>
+                  <li><strong>Transfer Learning local:</strong> Reentrenar el modelo detector con un conjunto de datos propio del entorno urbano que contemple vehículos locales y condiciones climáticas andinas (lluvias y soleado intenso), elevando la sensibilidad en plazas periféricas.</li>
+                  <li><strong>Edge Computing dedicado:</strong> Evolucionar hacia microcomputadores locales con aceleración neuronal en sitio, transmitiendo únicamente cambios de estado al servidor central para reducir sustancialmente el consumo de red.</li>
+                  <li><strong>Ampliación del asistente:</strong> Integrar reservación temporal con caducidad automática, alertas proactivas ante saturación, ruteo GPS en tiempo real y extender el servicio hacia <strong>WhatsApp</strong>.</li>
+                  <li><strong>Replicabilidad Smart City:</strong> Transferir la metodología a centros comerciales, campus universitarios, terminales terrestres y estacionamientos tarifados en vía pública (<strong>SIMERT</strong>) junto a redes municipales de videovigilancia.</li>
                 </ul>
               </div>
 
-              <div class="callout-gold callout" style="text-align:center; padding:13px;">
-                <div style="font-size:clamp(1.08rem, 1.3vw, 1.35rem); font-weight:800; color:var(--uta-crimson);">
+              <div class="callout-gold callout" style="text-align:center; padding:11px;">
+                <div style="font-size:clamp(1.04rem, 1.25vw, 1.3rem); font-weight:800; color:var(--uta-crimson);">
                   ¡Muchas gracias por su atención!
                 </div>
-                <div style="font-size:clamp(0.84rem, 0.94vw, 1rem); color:var(--text-secondary); margin-top:3px; text-align:center;">
+                <div style="font-size:clamp(0.82rem, 0.92vw, 0.98rem); color:var(--text-secondary); margin-top:2px; text-align:center;">
                   Esteban David López Núñez · Carrera de Software — FISEI, Universidad Técnica de Ambato
                 </div>
               </div>
@@ -2351,7 +2351,13 @@
       <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <div class="slide-counter" id="slideCounter">Diapositiva 1 de 20</div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="timer-box" id="timerBox" style="padding:3px 10px; font-size:0.78rem; cursor:pointer; user-select:none;" title="Clic para iniciar/pausar · Clic derecho o ↺ para reiniciar">
+        <span class="timer-time" id="timerDisplay" style="font-size:0.8rem;">00:00</span>
+        <span id="btnTimerReset" style="font-size:0.78rem; color:var(--text-muted); padding-left:4px; border-left:1px solid var(--border-strong);" title="Reiniciar cronómetro">↺</span>
+      </div>
+      <div class="slide-counter" id="slideCounter">Diapositiva 1 de 20</div>
+    </div>
 
     <!-- <div style="font-size:0.8rem; color:var(--text-muted);" class="presenter-tools"><strong>F</strong> Pantalla Completa</div> -->
 
@@ -2625,12 +2631,11 @@
         }
       });
 
-      // Cronómetro de 20 minutos
+      // Cronómetro compacto en esquina inferior izquierda
       let elapsedSeconds = 0;
       let timerInterval = null;
       const timerDisplay = document.getElementById('timerDisplay');
       const timerBox = document.getElementById('timerBox');
-      const btnTimerToggle = document.getElementById('btnTimerToggle');
       const btnTimerReset = document.getElementById('btnTimerReset');
 
       function formatTime(sec) {
@@ -2649,28 +2654,27 @@
         }
       }
 
-      if (btnTimerToggle && btnTimerReset && timerDisplay && timerBox) {
-        btnTimerToggle.addEventListener('click', () => {
+      if (timerDisplay && timerBox && btnTimerReset) {
+        timerBox.addEventListener('click', (e) => {
+          if (e.target === btnTimerReset) return;
           if (timerInterval) {
             clearInterval(timerInterval);
             timerInterval = null;
-            btnTimerToggle.textContent = 'Reanudar';
           } else {
             timerInterval = setInterval(() => {
               elapsedSeconds++;
               updateTimerStyle();
             }, 1000);
-            btnTimerToggle.textContent = 'Pausar';
           }
         });
 
-        btnTimerReset.addEventListener('click', () => {
+        btnTimerReset.addEventListener('click', (e) => {
+          e.stopPropagation();
           if (timerInterval) {
             clearInterval(timerInterval);
             timerInterval = null;
           }
           elapsedSeconds = 0;
-          btnTimerToggle.textContent = 'Iniciar';
           updateTimerStyle();
         });
       }
