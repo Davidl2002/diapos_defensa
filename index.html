@@ -2296,30 +2296,32 @@
         <div class="slide-body">
           <div class="grid-2 fill-space">
             <div class="card card-crimson" style="justify-content:center;">
-              <h3>Conclusiones Principales</h3>
-              <ul class="clean-list">
-                <li><strong>Arquitectura resiliente y ligera:</strong> El desacoplamiento en microservicios evitó retransmitir video pesado a la nube y mantuvo activo el asistente conversacional incluso ante desconexiones locales de cámara.</li>
-                <li><strong>Efectividad sin GPU ni obras civiles:</strong> El desarrollo bajo <strong>RAD</strong> con YOLOv8n en CPU, <strong>recorte basal (60%)</strong> y <strong>filtro temporal (8 s)</strong> neutralizó falsas ocupaciones por perspectiva vertical y paso de peatones.</li>
-                <li><strong>Confiabilidad validada en terreno:</strong> En <strong>12.265 observaciones</strong> (42 plazas) se obtuvo <strong>81,90% de precisión</strong> (76,78% F1), escalando hasta <strong>90,29%</strong> en distancias cortas de 8 a 10 metros.</li>
-                <li><strong>Aplicabilidad real en Ambato:</strong> Solución económica y replicable sujeta a línea de visión directa, equipo local en administración, iluminación nocturna uniforme y demarcación visible de casillas.</li>
+              <h3>4.1 Conclusiones</h3>
+              <ul class="clean-list" style="font-size:clamp(0.86rem, 0.98vw, 1.05rem);">
+                <li><strong>Arquitectura desacoplada:</strong> Integró visión local, PostgreSQL (Supabase), FastAPI y Telegram con alta tolerancia a fallos; al enviar solo estados binarios, minimizó ancho de banda y costos en la nube.</li>
+                <li><strong>Prototipo funcional (RAD):</strong> Reutilizó cámaras existentes con <strong>YOLOv8n en CPU</strong> (sin GPU ni sensores en asfalto); polígonos, <strong>recorte basal</strong> y <strong>filtro temporal (7 muestras / 8 s)</strong> suprimieron parpadeos por peatones o maniobras.</li>
+                <li><strong>Desempeño en campo (12.265 obs.):</strong> Logró <strong>81,90% precisión</strong>, 76,78% F1, 75,83% exactitud y 72,36% sensibilidad (certero en &gt;4 de 5 consultas), destacando <strong>90,29% de precisión</strong> en distancias cortas (8–10 m).</li>
+                <li><strong>Aplicabilidad en Ambato:</strong> Viable y de bajo costo, condicionada a línea de vista directa, PC local estable, iluminación nocturna homogénea y demarcación visible de plazas.</li>
               </ul>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:14px; justify-content:space-between;">
+            <div style="display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
               <div class="card card-emerald" style="flex:1; justify-content:center;">
-                <h3>Recomendaciones y Trabajo Futuro</h3>
-                <ul class="clean-list">
-                  <li><strong>Ubicación óptica de cámaras:</strong> Montaje a <strong>4,5–5,0 m de altura</strong> con inclinación <strong>superior a 45°</strong> para reducir oclusiones en estacionamientos profundos de doble fila.</li>
-                  <li><strong>Adaptación neuronal local:</strong> Aplicar aprendizaje por transferencia (<em>Transfer Learning</em>) con vehículos y condiciones climáticas andinas (lluvia, sombras y penumbra).</li>
-                  <li><strong>Expansión hacia Ciudad Inteligente:</strong> Incorporar nodos dedicados en el borde, reservas temporales con caducidad, integración con WhatsApp y articulación con la red pública municipal (SIMERT).</li>
+                <h3>4.2 Recomendaciones</h3>
+                <ul class="clean-list" style="font-size:clamp(0.85rem, 0.96vw, 1.03rem);">
+                  <li><strong>Ubicación de cámaras:</strong> Montar a <strong>4,5–5,0 m</strong> con inclinación <strong>&gt; 45°</strong> para mitigar compresión de perspectiva y oclusiones en doble fila.</li>
+                  <li><strong>Transfer Learning local:</strong> Entrenar con vehículos y clima andino (lluvia, soleado) para elevar la sensibilidad en plazas periféricas.</li>
+                  <li><strong>Edge Computing dedicado:</strong> Procesar en microcomputadores locales con aceleración neuronal transmitiendo solo cambios de estado.</li>
+                  <li><strong>Asistente ampliado:</strong> Incorporar reservas temporales, alertas de saturación, ruteo GPS en vivo y canal en <strong>WhatsApp</strong>.</li>
+                  <li><strong>Replicabilidad Smart City:</strong> Escalar a centros comerciales, campus, terminales y estacionamientos municipales (<strong>SIMERT</strong>).</li>
                 </ul>
               </div>
 
-              <div class="callout-gold callout" style="text-align:center; padding:16px;">
-                <div style="font-size:clamp(1.1rem, 1.35vw, 1.4rem); font-weight:800; color:var(--uta-crimson);">
+              <div class="callout-gold callout" style="text-align:center; padding:13px;">
+                <div style="font-size:clamp(1.08rem, 1.3vw, 1.35rem); font-weight:800; color:var(--uta-crimson);">
                   ¡Muchas gracias por su atención!
                 </div>
-                <div style="font-size:clamp(0.85rem, 0.96vw, 1.02rem); color:var(--text-secondary); margin-top:4px;">
+                <div style="font-size:clamp(0.84rem, 0.94vw, 1rem); color:var(--text-secondary); margin-top:3px; text-align:center;">
                   Esteban David López Núñez · Carrera de Software — FISEI, Universidad Técnica de Ambato
                 </div>
               </div>
