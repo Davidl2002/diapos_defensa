@@ -1883,68 +1883,15 @@
       </div>
     </section>
 
-    <!-- ==================== DIAPOSITIVA 13: BOT TELEGRAM Y GEOLOCALIZACIÓN (SIN FÓRMULA, EXPLICACIÓN FUNCIONAL + 3 CAPTURAS REALES) ==================== -->
-    <section class="slide" data-section="Asistente Conversacional y Geolocalización" data-target="13:50"
-      data-script="En la interfaz para el conductor construimos Park-Bot en Telegram evitando que la persona deba escribir texto mientras conduce. Como vemos en las tres capturas reales del sistema: al iniciar, despliega dos botones permanentes. Con el botón de consulta general obtiene al instante los cupos libres y la hora exacta de actualización de los tres parqueaderos. Y al pulsar Enviar Ubicación, el asistente aplica el cálculo geodésico de Haversine: toma las coordenadas GPS del teléfono, filtra únicamente los estacionamientos que tienen plazas libres, mide la distancia real sobre la superficie terrestre hacia cada uno para ordenarlos del más cercano al más lejano, y entrega las mejores opciones con un botón que abre directamente la ruta guiada en Google Maps."
-      data-qa="¿Cómo funciona internamente la recomendación cuando el usuario envía su ubicación? — El bot recibe latitud y longitud nativas de Telegram, consulta FastAPI, descarta cualquier parqueadero con cero cupos libres, calcula la distancia real punto a punto mediante Haversine para clasificar las alternativas más próximas y genera el enlace directo de navegación hacia Google Maps.">
+    <!-- ==================== DIAPOSITIVA 14: ASISTENTE EN TELEGRAM Y VIDEO DEMO ==================== -->
+    <section class="slide" data-section="Asistente en Telegram y Video Demo" data-target="15:30"
+      data-script="En la interfaz para el conductor construimos Park-Bot en Telegram evitando escribir texto al conducir. En el video de funcionamiento real observamos todo el flujo integrado de extremo a extremo: el motor YOLOv8n detectando ocupación cada 2 segundos con recorte basal y filtro temporal, la sincronización inmediata en Supabase y FastAPI, y la experiencia del usuario en Telegram, tanto consultando el listado general de cupos libres como enviando su ubicación GPS en un toque para que el bot aplique el cálculo geodésico de Haversine, ordene los parqueaderos disponibles por proximidad y abra la ruta directa en Google Maps."
+      data-qa="¿Cómo funciona internamente la recomendación cuando el usuario envía su ubicación? — El bot recibe latitud y longitud nativas de Telegram, consulta FastAPI, descarta parqueaderos con cero cupos libres, calcula la distancia real punto a punto sobre la curvatura terrestre mediante Haversine para ordenarlos por cercanía y genera el enlace directo a Google Maps.">
       <div class="slide-inner">
         <div class="slide-header">
           <div>
-            <div class="slide-kicker">Objetivo Específico 2 · Interacción con el Conductor</div>
-            <h2 class="slide-title">Asistente Conversacional en Telegram y Recomendación por Cercanía</h2>
-          </div>
-          <span class="slide-tag">Geolocalización GPS + Google Maps</span>
-        </div>
-
-        <div class="slide-body">
-          <div class="grid-4">
-            <div class="card card-crimson" style="padding:12px 16px;">
-              <h3 style="font-size:0.98rem;">1. Captura GPS en 1 Toque</h3>
-              <p style="font-size:0.86rem;">Teclado rápido sin escribir texto; extrae latitud y longitud nativas del teléfono móvil.</p>
-            </div>
-            <div class="card card-blue" style="padding:12px 16px;">
-              <h3 style="font-size:0.98rem;">2. Filtrado de Cupo Real</h3>
-              <p style="font-size:0.86rem;">Consulta la API en vivo y descarta automáticamente parqueaderos llenos (0 libres).</p>
-            </div>
-            <div class="card card-gold" style="padding:12px 16px;">
-              <h3 style="font-size:0.98rem;">3. Cercanía con Haversine</h3>
-              <p style="font-size:0.86rem;">Mide la distancia geográfica real sobre la curvatura terrestre entre conductor y parqueaderos, ordenándolos por proximidad.</p>
-            </div>
-            <div class="card card-emerald" style="padding:12px 16px;">
-              <h3 style="font-size:0.98rem;">4. Ruteo Punto a Punto</h3>
-              <p style="font-size:0.86rem;">Entrega cupos disponibles, hora exacta y botón que lanza la ruta vehicular en Google Maps.</p>
-            </div>
-          </div>
-
-          <div class="grid-3 fill-space">
-            <div class="img-frame">
-              <img src="images/captura_bot_menu.png" alt="Menú de bienvenida y botones rápidos en Park-Bot" class="zoomable" />
-              <div class="img-caption">1. Bienvenida y teclado persistente de consulta rápida</div>
-            </div>
-
-            <div class="img-frame">
-              <img src="images/respuesta%203%20parqueaderos.jpeg" alt="Respuesta real mostrando cupos libres en los 3 estacionamientos" class="zoomable" />
-              <div class="img-caption">2. Consulta general: disponibilidad y sello de hora en los 3 recintos</div>
-            </div>
-
-            <div class="img-frame">
-              <img src="images/respuesta%20ubicacion.jpeg" alt="Respuesta real ordenando opciones por cercanía GPS y enlace a Google Maps" class="zoomable" />
-              <div class="img-caption">3. Recomendación por ubicación GPS ordenada por distancia + Google Maps</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DIAPOSITIVA 14: VIDEO DEMO EN VIVO ==================== -->
-    <section class="slide" data-section="Demostración Funcional en Video" data-target="16:00"
-      data-script="A continuación presento el video de funcionamiento real del prototipo integrado. Se observa simultáneamente cómo el servicio de visión procesa los flujos de los estacionamientos con YOLOv8n aplicando el recorte basal y el filtro temporal, cómo los cambios de ocupación se reflejan de forma inmediata en la base de datos y en la API REST, y cómo el conductor realiza tanto la consulta general de espacios libres como el envío de su ubicación GPS en Telegram para abrir la navegación directa hacia el parqueadero disponible más cercano."
-      data-qa="Respaldo sin conexión: Si la red del auditorio demora en cargar Google Drive, pulsa «Cargar MP4 local» arriba a la derecha para reproducir tu archivo de video directamente desde la computadora.">
-      <div class="slide-inner">
-        <div class="slide-header">
-          <div>
-            <div class="slide-kicker">Objetivo Específico 2 · Verificación Integral del Sistema</div>
-            <h2 class="slide-title">Demostración Funcional del Prototipo en Operación</h2>
+            <div class="slide-kicker">Objetivo Específico 2 · Interacción en Telegram y Verificación Integral</div>
+            <h2 class="slide-title">Asistente Conversacional, Geolocalización y Demostración en Video</h2>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <label class="btn-tool" style="cursor:pointer;" title="Respaldo sin internet: selecciona el archivo .mp4 desde tu PC">
@@ -1952,7 +1899,7 @@
               <input type="file" id="localVideoInput" accept="video/*" style="display:none;" />
             </label>
             <a class="btn-tool" href="https://drive.google.com/file/d/1Hb2u4aR4QYb7qNGPGcxC3ESwfSFz_MTq/view?usp=sharing" target="_blank" rel="noopener" style="text-decoration:none;">
-              ↗ Abrir en Google Drive
+              Abrir en Google Drive
             </a>
           </div>
         </div>
@@ -1971,23 +1918,27 @@
                 <video id="localVideoPlayer" controls style="display:none;"></video>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; color:var(--text-muted); flex-shrink:0;">
-                <span>Integración en tiempo real: Visión YOLOv8n → Supabase → FastAPI → Bot en Telegram</span>
+                <span>Integración en vivo: Visión YOLOv8n → Supabase → FastAPI → Bot en Telegram</span>
                 <button class="btn-tool" id="btnRestoreDrive" style="display:none; padding:3px 9px; font-size:0.76rem;">Volver a reproductor Drive</button>
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:14px; justify-content:center;">
-              <div class="card card-crimson">
-                <h3>Detección y Mapeo en Vivo</h3>
-                <p>Muestreo continuo cada 2 segundos en CPU estándar, delimitando plazas libres en celeste y ocupadas en rojo con su porcentaje de coincidencia basal.</p>
+            <div style="display:flex; flex-direction:column; gap:10px; justify-content:center;">
+              <div class="card card-crimson" style="padding:11px 16px;">
+                <h3 style="font-size:0.98rem;">1. Detección y Captura GPS en 1 Toque</h3>
+                <p style="font-size:0.85rem;">Mientras YOLOv8n actualiza cupos cada 2 s en Supabase, el bot evita escribir texto al conducir mediante dos botones rápidos: consulta general o envío nativo de ubicación GPS.</p>
               </div>
-              <div class="card card-blue">
-                <h3>Persistencia y Servicios Web</h3>
-                <p>Sincronización inmediata hacia PostgreSQL en Supabase y exposición asíncrona en FastAPI sin bloquear el procesamiento visual.</p>
+              <div class="card card-blue" style="padding:11px 16px;">
+                <h3 style="font-size:0.98rem;">2. Filtrado de Cupo Real en Vivo</h3>
+                <p style="font-size:0.85rem;">Consulta asíncrona a FastAPI descartando automáticamente parqueaderos llenos (0 plazas libres) y mostrando la hora exacta de actualización.</p>
               </div>
-              <div class="card card-emerald">
-                <h3>Experiencia del Conductor</h3>
-                <p>Consulta instantánea desde Telegram tanto por listado general de parqueaderos como por ubicación GPS con redirección a Google Maps.</p>
+              <div class="card card-gold" style="padding:11px 16px;">
+                <h3 style="font-size:0.98rem;">3. Cercanía Geodésica con Haversine</h3>
+                <p style="font-size:0.85rem;">Mide la distancia real sobre la curvatura terrestre entre las coordenadas del conductor y cada estacionamiento disponible para ordenarlos del más cercano al más lejano.</p>
+              </div>
+              <div class="card card-emerald" style="padding:11px 16px;">
+                <h3 style="font-size:0.98rem;">4. Ruteo Punto a Punto en Google Maps</h3>
+                <p style="font-size:0.85rem;">Entrega al usuario las mejores opciones con distancia y cupos libres, junto a un botón directo que abre la navegación vehicular en Google Maps.</p>
               </div>
             </div>
           </div>
@@ -2356,7 +2307,7 @@
         <span class="timer-time" id="timerDisplay" style="font-size:0.8rem;">00:00</span>
         <span id="btnTimerReset" style="font-size:0.78rem; color:var(--text-muted); padding-left:4px; border-left:1px solid var(--border-strong);" title="Reiniciar cronómetro">↺</span>
       </div>
-      <div class="slide-counter" id="slideCounter">Diapositiva 1 de 20</div>
+      <div class="slide-counter" id="slideCounter">Diapositiva 1 de 19</div>
     </div>
 
     <!-- <div style="font-size:0.8rem; color:var(--text-muted);" class="presenter-tools"><strong>F</strong> Pantalla Completa</div> -->
@@ -2381,7 +2332,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--border-light); padding-bottom:12px;">
       <div>
         <div class="slide-kicker">Navegación Rápida</div>
-        <h2 style="font-size:1.4rem; font-weight:800;">Índice de las 20 Diapositivas (Plan 20 Minutos)</h2>
+        <h2 style="font-size:1.4rem; font-weight:800;">Índice de las 19 Diapositivas (Plan 20 Minutos)</h2>
       </div>
       <button class="btn-tool" id="btnCloseGrid">✕ Cerrar (Esc)</button>
     </div>
